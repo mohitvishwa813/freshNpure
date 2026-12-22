@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts are loaded in index.html ── */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body bg-brand-cream text-gray-800 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3
+           font-body font-semibold text-sm transition-all duration-200 focus:outline-none
+           focus:ring-2 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-green-700 text-white hover:bg-brand-green-800
+           focus:ring-brand-green-500 shadow-green hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-gold {
+    @apply btn bg-brand-gold-500 text-white hover:bg-brand-gold-600
+           focus:ring-brand-gold-400 shadow-gold hover:shadow-lg hover:-translate-y-0.5;
+  }
+
+  .btn-outline {
+    @apply btn border-2 border-brand-green-700 text-brand-green-700
+           hover:bg-brand-green-700 hover:text-white focus:ring-brand-green-500;
+  }
+
+  .btn-ghost {
+    @apply btn text-brand-green-700 hover:bg-brand-green-50 focus:ring-brand-green-500;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs rounded-lg;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-base rounded-2xl;
+  }
+
+  /* ── Cards ───────────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-2xl shadow-card overflow-hidden transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  /* ── Form inputs ─────────────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 bg-white
+           font-body text-sm text-gray-800 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-brand-green-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .input-label {
+    @apply block text-sm font-semibold text-gray-700 mb-1.5;
+  }
+
+  .input-error {
+    @apply text-xs text-red-500 mt-1;
+  }
+
+  /* ── Section spacing ─────────────────────────────────────── */
+  .section {
+    @apply py-16 lg:py-24;
+  }
+
+  .container-main {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Section heading ─────────────────────────────────────── */
+  .section-heading {
+    @apply text-3xl md:text-4xl font-bold text-deep-green mb-3;
+  }
+
+  .section-subheading {
+    @apply text-base md:text-lg text-gray-500 max-w-2xl;
+  }
+
+  /* ── Badge ───────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-green  { @apply badge bg-brand-green-100 text-brand-green-800; }
+  .badge-gold   { @apply badge bg-brand-gold-100 text-brand-gold-800; }
+  .badge-red    { @apply badge bg-red-100 text-red-700; }
+  .badge-gray   { @apply badge bg-gray-100 text-gray-700; }
+
+  /* ── Skeleton loading ────────────────────────────────────── */
+  .skeleton {
+    @apply animate-pulse bg-gray-200 rounded-xl;
+  }
+
+  /* ── WhatsApp floating button ────────────────────────────── */
+  .whatsapp-fab {
+    @apply fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full
+           flex items-center justify-center shadow-lg
+           transition-all duration-300 hover:scale-110 hover:shadow-xl;
+    background: #25D366;
+  }
+
+  /* ── Admin sidebar ───────────────────────────────────────── */
+  .admin-nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium
+           text-gray-600 hover:bg-brand-green-50 hover:text-brand-green-800
+           transition-all duration-150;
+  }
+
+  .admin-nav-link.active {
+    @apply bg-brand-green-700 text-white hover:bg-brand-green-700 hover:text-white;
+  }
+
+  /* ── Toast ───────────────────────────────────────────────── */
+  .toast {
+    @apply fixed bottom-6 left-1/2 -translate-x-1/2 z-[100]
+           flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-xl
+           font-body text-sm font-medium min-w-[260px] max-w-sm
+           animate-slide-up;
+  }
+
+  .toast-success { @apply toast bg-brand-green-700 text-white; }
+  .toast-error   { @apply toast bg-red-600 text-white; }
+  .toast-info    { @apply toast bg-gray-800 text-white; }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar          { width: 6px; height: 6px; }
+::-webkit-scrollbar-track    { background: #f1f1f1; }
+::-webkit-scrollbar-thumb    { background: #86efac; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #16a34a; }
+
+/* ── Hero carousel transition ────────────────────────────────── */
+.slide-enter  { opacity: 0; transform: scale(1.03); }
+.slide-active { opacity: 1; transform: scale(1); transition: opacity 0.7s ease, transform 0.7s ease; }
+.slide-exit   { opacity: 0; transition: opacity 0.4s ease; }
+
+/* ── Image zoom on hover (product gallery) ───────────────────── */
+.img-zoom-container { overflow: hidden; }
+.img-zoom-container img { transition: transform 0.4s ease; }
+.img-zoom-container:hover img { transform: scale(1.07); }
